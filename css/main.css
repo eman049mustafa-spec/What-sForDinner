@@ -1,0 +1,349 @@
+/* ================== Base ================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background-color:#FFFAEB;
+}
+
+/* ================== Navbar ================== */
+.my-nav{
+  background-color:#fff;
+  border-bottom:0.01px solid #FFFAEB;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  height:6.25rem;
+}
+.my-nav-icon{
+  background: linear-gradient(90deg,#FF5F00,#FD4029);
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Fix: border syntax كانت غلط عندك */
+.alert-danger{
+  border-left: 7px solid #f02c30;
+  border-right:0;
+  border-top:0;
+  border-bottom:0;
+}
+
+/* ================== Color Pills ================== */
+.orange-lay{ background:#ffecd5; color:#f54c00; }
+.blue-lay{ background:#DBEAFE; color:#155DFC; }
+.green-lay{ background:#DBFCE7; color:#00A63E; }
+.red-lay{ background:#FFE2E2; color:#E7000B; }
+.yellow-lay{ background:#FEF9C2; color:#D08700; }
+.pink-lay{ background:#FCE7F3; color:#E60076; }
+.bg-light-orange{ background:#FFF8EC; }
+.dark-orange-lay{ background:#FF6900; color:#fff; }
+
+/* ================== Main Layout (Responsive) ================== */
+.main-sec{
+  width:92%;
+  min-height: calc(100vh - 6.25rem);
+}
+
+.main-card{
+  background:#fff !important;
+  border:0.1px solid #fffaeb;
+  overflow:hidden;
+  min-height: calc(100vh - 6.25rem - 2rem);
+}
+
+/* ================== Image + Overlay (FIXED) ================== */
+.meal-hero{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:520px;   /* fallback */
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.meal-hero-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* rating */
+.rating-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:5;
+
+  background: rgba(255,255,255,0.92);
+  border-radius:999px;
+  padding:8px 12px;
+
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  font-weight:700;
+  color:#111827;
+
+  box-shadow:0 10px 30px rgba(15,23,42,0.12);
+}
+.rating-badge i{ color:#f59e0b; }
+.rating-count{ font-size:12px; font-weight:600; color:#6b7280; }
+
+/* bottom overlay */
+.meal-overlay{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:16px;
+  z-index:5;
+
+  background: rgba(255,255,255,0.95);
+  border-radius:18px;
+  padding:14px 16px;
+
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+
+  box-shadow:0 18px 40px rgba(15,23,42,0.18);
+}
+
+.overlay-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+}
+
+.overlay-ico{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+}
+.overlay-ico.orange{ background:#ffecd5; color:#f54c00; }
+.overlay-ico.blue{ background:#DBEAFE; color:#155DFC; }
+
+.overlay-txt .label{
+  margin:0;
+  font-size:12px;
+  color:#6b7280;
+  font-weight:600;
+  line-height:1.1;
+}
+.overlay-txt .value{
+  margin:0;
+  font-size:13px;
+  color:#111827;
+  font-weight:800;
+  line-height:1.1;
+}
+
+/* Desktop: الصورة تملى ارتفاع الكارد (حل مشكلة overlay) */
+@media (min-width: 768px){
+  .meal-hero{
+    height:100%;
+    min-height:100%;
+  }
+}
+
+/* Mobile: ارتفاع ثابت للصورة + overlay تحت بعض */
+@media (max-width: 767.98px){
+  .meal-hero{
+    height:520px;
+    min-height:520px;
+  }
+  .meal-overlay{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .overlay-item{
+    justify-content:flex-start;
+  }
+}
+
+/* ================== Info Scroll ================== */
+.info-scroll{
+  height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+.semi-scroll{
+  max-height:320px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:8px;
+}
+
+/* على الموبايل: خلي سكرول واحد (اختياري أفضل) */
+@media (max-width: 767.98px){
+  .info-scroll{
+    height:auto;
+    overflow:visible;
+  }
+  .semi-scroll{
+    max-height:none;
+    overflow:visible;
+    padding-right:0;
+  }
+}
+
+/* Scrollbar */
+.info-scroll::-webkit-scrollbar,
+.semi-scroll::-webkit-scrollbar{
+  width:10px;
+}
+.info-scroll::-webkit-scrollbar-track,
+.semi-scroll::-webkit-scrollbar-track{
+  background:#f1f3f5;
+  border-radius:999px;
+}
+.info-scroll::-webkit-scrollbar-thumb,
+.semi-scroll::-webkit-scrollbar-thumb{
+  background:#fad984;
+  border-radius:999px;
+}
+.info-scroll::-webkit-scrollbar-thumb:hover,
+.semi-scroll::-webkit-scrollbar-thumb:hover{
+  background:#f1a145;
+}
+
+/* ================== Tabs Style ================== */
+.custom-tabs{
+  border-bottom:1px solid #e9ecef;
+  gap:20px;
+}
+.custom-tabs .nav-link{
+  border:0;
+  background:transparent;
+  color:#6b7280;
+  font-weight:600;
+  padding:12px 6px;
+  position:relative;
+  transition:0.2s;
+}
+.custom-tabs .nav-link i{ font-size:16px; }
+.custom-tabs .nav-link:hover{ color:#ff6900; }
+.custom-tabs .nav-link.active{
+  color:#ff6900;
+  background:transparent;
+}
+.custom-tabs .nav-link.active::after{
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:3px;
+  background:#ff6900;
+  border-radius:4px;
+}
+
+/* ================== Nutrition Cards ================== */
+.nutrition-card{
+  background:#fff;
+  border-radius:16px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 10px 30px rgba(15,23,42,0.06);
+}
+.nutrition-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.nutri-name{
+  font-size:16px;
+  font-weight:600;
+  color:#1f2937;
+}
+.nutri-value{
+  font-size:22px;
+  font-weight:800;
+  color:#0f172a;
+}
+.nutri-value span{
+  font-size:14px;
+  font-weight:700;
+  color:#64748b;
+  margin-left:4px;
+}
+.nutri-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+.icon-orange{ background:#ffecd5; color:#f54c00; }
+.icon-blue{ background:#DBEAFE; color:#155DFC; }
+.icon-green{ background:#DBFCE7; color:#00A63E; }
+.icon-red{ background:#FFE2E2; color:#E7000B; }
+.icon-yellow{ background:#FEF9C2; color:#D08700; }
+.icon-pink{ background:#FCE7F3; color:#E60076; }
+
+/* ================== Chef Tips ================== */
+.chef-tips-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.chef-tip-item{
+  background:#fff8ec;
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-left:4px solid #ff6900;
+  box-shadow:0 10px 30px rgba(15,23,42,0.05);
+}
+.chef-tip-icon{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:#ff6900;
+  color:#fff;
+  font-size:14px;
+  flex:0 0 auto;
+}
+.chef-tip-item p{
+  color:#0f172a;
+  font-weight:600;
+  line-height:1.35;
+}
+
+/* ================== Button ================== */
+.try-recipe-wrapper{ padding-top:20px; }
+
+.try-recipe-btn{
+  background: linear-gradient(90deg,#ff7a00,#ff2d2d);
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  padding:12px 26px;
+  font-weight:600;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  box-shadow:0 8px 18px rgba(255,105,0,0.25);
+  transition:0.25s ease;
+}
+.try-recipe-btn:hover{
+  transform: translateY(-2px);
+  box-shadow:0 12px 26px rgba(255,105,0,0.35);
+}
+.try-recipe-btn:active{
+  transform: scale(0.98);
+}
